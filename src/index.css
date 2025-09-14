@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sapphire Solutions Corporate Design System 
+All colors MUST be HSL for consistent theming.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Sapphire Corporate Color Palette */
+    --background: 0 0% 100%;
+    --foreground: 210 30% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 30% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 30% 8%;
+
+    /* Sapphire Blue Primary */
+    --primary: 220 90% 15%;
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 220 85% 25%;
+    --primary-dark: 220 95% 10%;
+
+    /* Sapphire Secondary & Accents */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 210 30% 8%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 15% 46%;
+
+    --accent: 195 85% 45%;
+    --accent-foreground: 0 0% 98%;
+    --accent-light: 195 85% 55%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 220 90% 15%;
+
+    /* Sapphire Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220, 90%, 15%) 0%, hsl(195, 85%, 45%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(220, 95%, 10%) 0%, hsl(220, 90%, 15%) 50%, hsl(195, 85%, 45%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0, 0%, 100%) 0%, hsl(210, 20%, 98%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(195, 85%, 45%) 0%, hsl(195, 85%, 55%) 100%);
+
+    /* Sapphire Shadows */
+    --shadow-card: 0 4px 20px -4px hsl(220, 90%, 15% / 0.1);
+    --shadow-card-hover: 0 8px 30px -6px hsl(220, 90%, 15% / 0.15);
+    --shadow-hero: 0 20px 60px -10px hsl(220, 90%, 15% / 0.3);
+
+    /* Animation Variables */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 95% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 90% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 90% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 195 85% 45%;
+    --primary-foreground: 220 95% 5%;
+    --primary-light: 195 85% 55%;
+    --primary-dark: 195 85% 35%;
+
+    --secondary: 220 30% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 30% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 220 90% 15%;
+    --accent-foreground: 210 40% 98%;
+    --accent-light: 220 90% 25%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 195 85% 45%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(195, 85%, 45%) 0%, hsl(220, 90%, 15%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(195, 85%, 35%) 0%, hsl(220, 90%, 15%) 50%, hsl(220, 95%, 5%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(220, 90%, 8%) 0%, hsl(220, 30%, 12%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(195, 85%, 35%) 0%, hsl(195, 85%, 45%) 100%);
+
+    --shadow-card: 0 4px 20px -4px hsl(0, 0%, 0% / 0.4);
+    --shadow-card-hover: 0 8px 30px -6px hsl(0, 0%, 0% / 0.6);
+    --shadow-hero: 0 20px 60px -10px hsl(0, 0%, 0% / 0.8);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+  }
+
+  /* Sapphire Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  /* Sapphire Animations */
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s ease-out forwards;
+  }
+
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Utility Classes */
+  .sapphire-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .sapphire-section {
+    @apply py-16 lg:py-24;
+  }
+}
+
+@layer components {
+  /* Sapphire Button Variants */
+  .btn-sapphire {
+    @apply px-8 py-4 rounded-xl font-semibold text-sm transition-all duration-300;
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn-sapphire:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .btn-sapphire-outline {
+    @apply px-8 py-4 rounded-xl font-semibold text-sm border-2 border-primary text-primary bg-transparent transition-all duration-300;
+  }
+
+  .btn-sapphire-outline:hover {
+    @apply bg-primary text-primary-foreground;
+    transform: translateY(-2px);
+  }
+
+  /* Sapphire Cards */
+  .sapphire-card {
+    @apply bg-card rounded-2xl p-6 border border-border/50;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+  }
+
+  .sapphire-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
